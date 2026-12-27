@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" style="background: #000">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<title>Opening…</title>
+</head>
+<body>
+<script>
+// Goes on to an address of the home network, given after the "#" (that part is
+// never sent to this site). Nothing else, so it can't be used to send people elsewhere
+try {
+    const url = new URL(decodeURIComponent(location.hash.slice(1)));
+    const home = /^(192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+|[a-z0-9-]+\.local)$/;
+    if (url.protocol === "http:" && home.test(url.hostname) && !url.username) location.replace(url.href);
+} catch {}
+</script>
+</body>
+</html>
